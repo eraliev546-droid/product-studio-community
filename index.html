@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Открытый локальный редактор фотографий и коротких видео товаров.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#191b1e">
+  <title>Product Studio Community · Фото и видео</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="mark.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Product Studio Community">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="pro.css">
+  <script type="module" src="studio.js"></script>
+  <script type="module" src="pro.js"></script>
+  <script type="module" src="video.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="compare" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M12 3v18m-2-9H7m7 0h3"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 22 4-3a8 8 0 0 0 4-7V6l-8-4-8 4v6a8 8 0 0 0 4 7l4 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.4"/><path d="m4 17 5-4 3 2 4-4 4 4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><img src="mark.svg" alt="" width="35" height="35"><span>PRODUCT</span><span class="brand-divider"></span><span class="brand-sub">STUDIO</span></div>
+      <div class="top-actions"><div class="privacy"><svg class="icon"><use href="#lock"/></svg> Локально</div><button id="install-toggle" class="button secondary" type="button">На телефон</button></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="accent-dot"></span> РАБОЧЕЕ ПРОСТРАНСТВО PRODUCT</p>
+        <h1 id="page-title">Product Studio Community<span>.</span></h1>
+        <p class="intro-copy">Редактируйте фото и видео товаров. Исходники остаются на вашем устройстве.</p>
+      </div>
+      <div class="standard-badge"><svg class="icon"><use href="#shield"/></svg><span><small>ПРОВЕРКА КАЧЕСТВА</small><strong>Стандарты кадрирования</strong></span></div>
+    </section>
+
+    <div class="mode-bar" role="group" aria-label="Рабочее пространство">
+      <button id="photo-mode" aria-pressed="true" type="button"><svg class="icon"><use href="#picture"/></svg> Фото <small>Каталог / вертикальный кадр</small></button>
+      <button id="video-mode" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 9 4-3v12l-4-3"/></svg> Видео <small>Монтаж</small></button>
+      <span class="mode-info">Без загрузки исходников на сервер</span>
+    </div>
+    <section id="install-guide" class="install-guide" hidden aria-labelledby="install-title">
+      <div><h2 id="install-title">Product Studio Community на iPhone</h2><p>Откройте этот адрес в Safari, нажмите «Поделиться» и «На экран Домой». При необходимости включите «Открыть как веб-приложение». Это веб-приложение, не загрузка из App Store.</p></div>
+      <button id="install-close" type="button" class="button secondary">Закрыть</button>
+    </section>
+    <section id="photo-workspace" aria-label="Редактор фотографий">
+    <div class="draft-toolbar"><div><strong>Локальный проект фото</strong><small>Сохраняется только в этом браузере.</small></div><button id="photo-save" type="button" class="button secondary" disabled>Сохранить</button><button id="photo-restore" type="button" class="button secondary">Восстановить</button><span id="photo-draft-status" class="micro" role="status"></span></div>
+    <div class="workbench">
+      <section class="panel settings" aria-labelledby="setup-title">
+        <div class="panel-head"><span class="step">01</span><h2 id="setup-title">Настройка кадра</h2></div>
+        <div class="panel-body settings-body">
+          <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" hidden>
+          <button id="upload-button" type="button" class="dropzone">
+            <span class="upload-icon"><svg class="icon"><use href="#upload"/></svg></span>
+            <strong id="upload-title">Загрузить фото</strong>
+            <span id="upload-help">или перетащите сюда</span>
+            <small>JPG, PNG, WebP, AVIF · до 30 МБ</small>
+          </button>
+          <p id="file-message" class="file-message" role="status" hidden></p><div class="example-actions"><button type="button" id="demo-photo" class="text-button">Тестовый кадр</button></div>
+
+          <fieldset class="field">
+            <legend>Формат кадра</legend>
+            <label class="option"><input type="radio" name="format" value="site" checked><span class="option-box"><span class="aspect square"></span><span><strong>Квадрат · 1200 px</strong><small>1200 × 1200 px</small></span></span></label>
+            <label class="option"><input type="radio" name="format" value="social"><span class="option-box"><span class="aspect portrait"></span><span><strong>Wildberries · вертикальный</strong><small>900 × 1200 px</small></span></span></label>
+            <label class="option"><input type="radio" name="format" value="wbwide"><span class="option-box"><span class="aspect landscape"></span><span><strong>Wildberries · горизонтальный</strong><small>1200 × 900 px</small></span></span></label>
+            <label class="option"><input type="radio" name="format" value="standard2"><span class="option-box"><span class="aspect square"></span><span><strong>Квадрат · 1400 px</strong><small>1400 × 1400 px</small></span></span></label>
+            <label class="option"><input type="radio" name="format" value="reels"><span class="option-box"><span class="aspect portrait"></span><span><strong>Instagram Stories / Reels</strong><small>1080 × 1920 px</small></span></span></label>
+          </fieldset>
+
+          <fieldset class="field frame-field">
+            <legend>Тип кадра</legend>
+            <div class="segments">
+              <label><input type="radio" name="frame" value="single" checked><span>Обычный</span></label>
+              <label><input type="radio" name="frame" value="main"><span>Главный</span></label>
+            </div>
+            <div id="kit-controls" class="kit-controls" hidden>
+              <label class="kit-label" for="kit-mode">Исходники комплекта</label>
+              <select id="kit-mode"><option value="one">Весь комплект на одном фото</option><option value="separate">Отдельные фото комплекта</option></select>
+              <p class="micro" id="kit-hint">На фото должны быть инструмент, зарядка, батареи и сумка.</p>
+              <div id="asset-list" hidden></div>
+            </div>
+          </fieldset>
+
+          <details class="adjustments" id="adjustments">
+            <summary><svg class="icon"><use href="#sliders"/></svg> Обработка <svg class="icon caret"><use href="#chevron"/></svg></summary>
+            <div class="adjustment-body">
+              <p id="active-label" class="micro">Загрузите фото для обработки.</p>
+              <div class="adjust-actions">
+                <button id="precision-bg" class="button primary" type="button" disabled>Точный фон</button><button id="auto-bg" class="button secondary" type="button" disabled>Простой фон</button>
+                <button id="edit-mask" class="button secondary" type="button" disabled>Правка маски</button>
+              </div>
+              <p class="micro">Точный фон учитывает плавный градиент и тени фотобокса. Проверьте металлические блики и края через маску.</p>
+              <label class="range-label" for="tolerance">Допуск автофона <output id="tolerance-value">35</output></label>
+              <input id="tolerance" type="range" min="8" max="115" value="35" disabled>
+              <label class="range-label" for="light">Яркость <output id="light-value">0</output></label>
+              <input id="light" type="range" min="-18" max="18" value="0" disabled>
+              <label class="range-label" for="contrast">Контраст <output id="contrast-value">0</output></label>
+              <input id="contrast" type="range" min="-12" max="12" value="0" disabled>
+              <label class="range-label" for="saturation">Насыщенность <output id="saturation-value">0</output></label>
+              <input id="saturation" type="range" min="-12" max="12" value="0" disabled>
+              <div class="retouch-box"><h3>Ретушь и детализация</h3>
+              <button id="improve-photo" type="button" class="button secondary" disabled>Улучшить фото</button>
+              <label class="range-label" for="sharp">Резкость деталей <output id="sharp-value">0</output></label>
+              <input id="sharp" type="range" min="0" max="60" value="0" disabled>
+              <label class="range-label" for="denoise">Шумоподавление <output id="denoise-value">0</output></label>
+              <input id="denoise" type="range" min="0" max="40" value="0" disabled>
+              <label class="range-label" for="feather">Мягкость края, px <output id="feather-value">0</output></label>
+              <input id="feather" type="range" min="0" max="2" step="0.25" value="0" disabled>
+              <p class="micro">Мягкая резкость и шумоподавление используют исходные пиксели. Не восстанавливают отсутствующие детали.</p>
+             </div><button id="reset-edit" type="button" class="text-button" disabled>Сбросить обработку</button>
+            </div>
+          </details>
+          <details id="caption-panel" class="adjustments">
+            <summary><svg class="icon"><use href="#picture"/></svg> Инфографика <svg class="icon caret"><use href="#chevron"/></svg></summary>
+            <div class="adjustment-body captions">
+              <p class="micro">Дополнительный текст в отдельной зоне кадра. Только проверенные сведения, без редактирования маркировки.</p>
+              <label for="caption-style">Оформление текста</label><select id="caption-style"><option value="light">Белая полоса PRODUCT</option><option value="dark">Графитовая полоса</option><option value="red">Красный акцент</option></select><label for="caption-title">Название / модель</label><input id="caption-title" maxlength="50" placeholder="Например, название модели">
+              <label for="caption-facts">Подтверждённые параметры</label><textarea id="caption-facts" maxlength="100" rows="3" placeholder="До трёх строк, по одной на строку"></textarea>
+              <label class="caption-check"><input type="checkbox" id="caption-confirm"> Данные сверены с оригиналом</label>
+              <button type="button" id="caption-apply" class="button secondary" disabled>Применить текст</button>
+              <button type="button" id="caption-clear" class="text-button">Убрать инфографику</button>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel workspace" aria-labelledby="workspace-title">
+        <div class="panel-head"><span class="step">02</span><h2 id="workspace-title">Предпросмотр</h2><span class="dimensions" id="dimensions">1200 × 1200 PX</span></div>
+        <div class="viewbar" role="group" aria-label="Вид предпросмотра">
+          <button id="tab-compare" type="button" aria-pressed="true"><svg class="icon"><use href="#compare"/></svg> До / после</button>
+          <button id="tab-after" type="button" aria-pressed="false">Итог</button>
+        </div>
+        <div class="stage-wrap">
+          <div id="stage" class="stage" data-format="site" data-view="compare">
+            <div id="placeholder" class="placeholder">
+              <div class="target-frame" aria-hidden="true">
+                <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                <svg class="tool-diagram" viewBox="0 0 236 158" fill="none">
+                  <path class="diagram-ghost" d="M17 47h206M36 123h173M120 15v131M189 22v109M50 22v109"/>
+                  <path class="diagram-main" d="M55 49h94l13 8v27l-13 10h-23l-6 10 10 24h9v15H84v-15h9l-3-34H55l-11-9V58l11-9Zm107 13h15v18h-15m15-15h13v12h-13m13-9h13v6h-13M70 49v45m-8-33v22m48-29h29l11 7v12h-40V54Zm-8 44h15m-21 6h18m-17 7h19m-23 17h37m-41 8h42"/>
+                  <circle class="diagram-main" cx="79" cy="78" r="2.5"/><circle class="diagram-main" cx="143" cy="85" r="2.5"/>
+                  <path class="diagram-accent" d="M51 32h137m-137-4v8m137-8v8M29 48v95m-4-95h8m-8 95h8"/>
+                  <path class="diagram-ghost" d="M46 143h-8m171 0h-57"/>
+                </svg>
+              </div>
+              <strong>Загрузите исходное фото</strong>
+              <p>Здесь появится сравнение до и после.</p>
+              <button id="empty-upload" class="text-button" type="button">Выбрать файл <svg class="icon"><use href="#arrow"/></svg></button>
+            </div>
+            <div id="comparison" class="comparison" hidden>
+              <canvas id="after-canvas" aria-label="Обработанное фото"></canvas>
+              <canvas id="before-canvas" aria-label="Исходное фото"></canvas>
+              <span class="frame-tag before-tag">ДО</span><span class="frame-tag after-tag">ПОСЛЕ</span>
+              <div id="split-line" class="split-line" aria-hidden="true"><span>‹ ›</span></div>
+              <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="50" aria-label="Положение разделителя до и после">
+            </div>
+            <div id="mask-stage" class="mask-stage" hidden>
+              <canvas id="mask-display" aria-label="Маска активного исходника"></canvas>
+            </div>
+          </div>
+        </div>
+        <div id="view-foot" class="view-foot"><span><span class="white-swatch"></span> Фон вывода <b>#FFFFFF</b></span><span id="view-instruction">Переместите разделитель для сравнения</span></div>
+        <div id="mask-tools" class="mask-tools" hidden>
+          <div class="mask-buttons" role="group" aria-label="Инструменты маски">
+            <button type="button" data-brush="remove" aria-pressed="true">Убрать</button>
+            <button type="button" data-brush="restore" aria-pressed="false">Вернуть</button>
+            <button type="button" data-brush="sample" aria-pressed="false">Пипетка фона</button>
+            <button id="undo-mask" type="button" disabled>Отменить</button>
+            <button id="close-mask" type="button">Готово</button>
+          </div>
+          <label class="range-label" for="brush-size">Размер кисти <output id="brush-value">28</output></label>
+          <input id="brush-size" type="range" min="2" max="120" value="28">
+          <div class="brush-control-grid">
+            <div><label class="range-label" for="brush-hardness">Жёсткость <output id="hardness-value">75</output>%</label><input id="brush-hardness" type="range" min="0" max="100" value="75"></div>
+            <div><label class="range-label" for="brush-opacity">Плотность <output id="opacity-value">100</output>%</label><input id="brush-opacity" type="range" min="10" max="100" value="100"></div>
+            <div><label class="range-label" for="mask-zoom">Масштаб маски</label><select id="mask-zoom"><option value="1">Вписать</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
+          </div>
+          <p class="micro">Красным отмечен удаляемый фон. Мягкой кистью уточняйте границы; «Вернуть» восстанавливает исходные пиксели. При увеличении прокручивайте область.</p>
+        </div>
+      </section>
+
+      <section class="panel review" aria-labelledby="review-title">
+        <div class="panel-head"><span class="step">03</span><h2 id="review-title">Проверка и экспорт</h2></div>
+        <div class="panel-body review-body">
+          <div class="rules">
+            <p class="rules-title"><svg class="icon"><use href="#shield"/></svg> Стандарты кадрирования</p>
+            <ul>
+              <li>Чистый белый фон. Инструмент целиком в кадре, с аккуратными отступами.</li>
+              <li>Предметная обработка с сохранением формы, пропорций, ракурса, цвета и фактуры.</li>
+              <li>Кнопки, винты, отверстия, логотипы и заводские наклейки остаются как на исходнике.</li>
+              <li>Надписи и характеристики берём только с оригинала.</li>
+            </ul>
+          </div>
+          <fieldset class="field checklist" id="checklist" disabled>
+            <legend>Чек-лист перед выгрузкой</legend>
+            <label><input type="checkbox" data-review><span>Фон белый, края и мелкие детали целы</span></label>
+            <label><input type="checkbox" data-review><span>Пропорции, цвет, логотипы и наклейки сохранены</span></label>
+            <label id="kit-check-row" hidden><input type="checkbox" data-review><span>В кадре инструмент, зарядка, батареи и сумка</span></label>
+          </fieldset>
+          <p id="export-hint" class="export-hint" role="status">Загрузите фото, чтобы начать проверку.</p>
+          <div class="export-row">
+            <label class="visually-hidden" for="file-type">Формат файла</label>
+            <select id="file-type" aria-label="Формат файла"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="pdf">PDF · A4</option><option value="tiff">TIFF</option><option value="bmp">BMP</option></select>
+            <button id="download" type="button" class="button primary" disabled><svg class="icon"><use href="#download-icon"/></svg> Скачать фото</button>
+          </div>
+          <div class="quality-row"><label for="photo-quality">Качество сжатия</label><select id="photo-quality"><option value="high">Высокое</option><option value="max">Максимум</option><option value="compact">Компактное</option></select></div>
+          <p id="format-help" class="micro">JPG — основной формат Wildberries и Instagram.</p>
+          <button id="download-all-formats" type="button" class="button secondary all-formats" disabled>Все 6 форматов в ZIP</button>
+          <div class="archive-row">
+            <button id="add-batch" class="text-button" type="button" disabled><svg class="icon"><use href="#plus"/></svg> В архив</button>
+            <a id="download-batch" class="text-button" download="PRODUCT-photo-batch.zip" aria-disabled="true">ZIP <span id="batch-count">0</span></a>
+          </div>
+          <details id="batch-list" class="batch-list" hidden><summary>Состав архива</summary><ul id="batch-items"></ul></details>
+        </div>
+      </section>
+    </div>
+
+    </section>
+    <section id="video-workspace" aria-label="Редактор видео" hidden>
+      <div class="draft-toolbar"><div><strong>Локальный проект видео</strong><small>Клипы и параметры сохраняются только на устройстве.</small></div><button id="video-save" type="button" class="button secondary" disabled>Сохранить</button><button id="video-restore" type="button" class="button secondary">Восстановить</button><span id="video-draft-status" class="micro" role="status"></span></div>
+      <div class="video-heading"><div><h2>Видеомонтаж</h2><p>Добавьте свои ролики, соберите последовательность и выгрузите готовое видео.</p></div><button type="button" id="demo-video" class="button secondary">Тестовый проект</button></div>
+      <div class="video-grid">
+        <section class="panel clip-library" aria-labelledby="media-title">
+          <div class="panel-head"><h2 id="media-title">Медиа и клипы</h2><button id="video-add" type="button" class="button primary">Добавить видео</button><input id="video-input" type="file" accept="video/*,.mov,.mp4,.webm" multiple hidden></div>
+          <div class="panel-body">
+            <p class="micro">MP4, MOV, WebM — если поддерживаются браузером. До 12 клипов / 150 МБ в проекте.</p>
+            <div id="clip-list" class="clip-list" aria-label="Список клипов"></div>
+            <p id="clips-empty" class="empty-note">Здесь появятся ваши ролики. Добавьте клипы или откройте тестовый проект.</p>
+            <div class="audio-row"><button id="audio-add" type="button" class="button secondary">Добавить свой звук</button><input id="audio-input" type="file" accept="audio/*,.mp3,.m4a,.wav" hidden><button id="remove-audio" type="button" class="text-button" hidden>Убрать</button></div>
+            <p id="audio-name" class="micro">Дополнительный звук не выбран.</p>
+            <label for="audio-volume" class="range-label">Доп. звук <output id="audio-volume-value">70%</output></label><input id="audio-volume" type="range" min="0" max="100" value="70" disabled>
+          </div>
+        </section>
+        <section class="panel video-preview" aria-labelledby="video-preview-title">
+          <div class="panel-head"><h2 id="video-preview-title">Предпросмотр</h2><span id="video-dimensions" class="dimensions">1080 × 1920</span></div>
+          <div class="video-stage"><canvas id="video-canvas" width="1080" height="1920" aria-label="Предпросмотр видео"></canvas><div class="video-placeholder" id="video-placeholder"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 5 4-5 4Z"/></svg><strong>Ваша монтажная область</strong><span>Исходники не отправляются в интернет</span><button id="video-add-quick" class="button primary" type="button">Выбрать видео</button></div></div>
+          <div class="playback"><button id="preview-play" type="button" class="button secondary" disabled>Воспроизвести</button><button id="preview-stop" type="button" class="button secondary" disabled>Стоп</button><output id="video-clock">00:00.0 / 00:00.0</output></div>
+          <label class="visually-hidden" for="video-scrub">Позиция воспроизведения</label><input id="video-scrub" type="range" min="0" max="0" value="0" step=".05" disabled>
+        </section>
+        <section class="panel video-inspector" aria-labelledby="inspector-title">
+          <div class="panel-head"><h2 id="inspector-title">Настройки клипа</h2></div>
+          <div class="panel-body">
+            <p class="micro" id="clip-name">Выберите клип</p>
+            <fieldset id="clip-controls" disabled>
+              <div class="two-fields"><label for="clip-in">Начало, сек.<input id="clip-in" type="number" min="0" step=".1"></label><label for="clip-out">Конец, сек.<input id="clip-out" type="number" min="0" step=".1"></label></div>
+              <button type="button" id="split-clip" class="button secondary">Разделить на курсоре</button>
+              <label for="clip-fit">Размещение</label><select id="clip-fit"><option value="contain">Вписать полностью</option><option value="cover">Заполнить кадр (обрезать края)</option></select>
+              <label for="clip-title">Текст клипа</label><input id="clip-title" maxlength="64" placeholder="Название товара">
+              <label for="clip-caption">Подпись</label><input id="clip-caption" maxlength="100" placeholder="Только проверенные параметры">
+              <div class="overlay-settings">
+                <h3>Титры и инфографика</h3>
+                <p class="micro">Отдельный слой текста. Время отсчитывается от начала обрезанного клипа. Не перекрывайте маркировку товара.</p>
+                <div class="two-fields">
+                  <label for="title-position">Положение<select id="title-position"><option value="bottom">Снизу</option><option value="top">Сверху</option><option value="center">По центру</option></select></label>
+                  <label for="title-style">Стиль<select id="title-style"><option value="dark">Графит</option><option value="light">Белая карточка</option><option value="red">PRODUCT · красный</option><option value="plain">Текст с тенью</option></select></label>
+                </div>
+                <label for="title-motion">Появление текста<select id="title-motion"><option value="none">Без анимации</option><option value="fade">Плавное появление</option><option value="slide">Мягкий подъём</option></select></label>
+                <div class="two-fields">
+                  <label for="title-start">Показ с, сек.<input id="title-start" type="number" min="0" step=".1" value="0"></label>
+                  <label for="title-end">Показ до, сек.<input id="title-end" type="number" min=".1" step=".1" placeholder="До конца"></label>
+                </div>
+                <label class="range-label" for="title-scale">Размер текста <output id="title-scale-label">100%</output></label>
+                <input id="title-scale" type="range" min="70" max="130" value="100">
+                <label class="logo-option"><input type="checkbox" id="clip-logo"> Значок редактора в углу</label>
+                <button id="title-preview" type="button" class="button secondary">Показать титр</button>
+              </div>
+              <label class="range-label" for="clip-bright">Яркость <output id="clip-bright-label">0</output></label><input type="range" id="clip-bright" min="-20" max="20" value="0">
+              <label class="range-label" for="clip-contrast">Контраст <output id="clip-contrast-label">0</output></label><input type="range" id="clip-contrast" min="-15" max="15" value="0">
+              <label class="range-label" for="clip-saturation">Насыщенность <output id="clip-saturation-label">0</output></label><input type="range" id="clip-saturation" min="-18" max="18" value="0"><button type="button" id="color-reset" class="button secondary">Сбросить цвет</button><label class="range-label" for="clip-volume">Звук клипа <output id="clip-volume-label">100%</output></label><input type="range" id="clip-volume" min="0" max="100" value="100">
+              <label for="clip-transition">Переход</label><select id="clip-transition"><option value="cut">Склейка</option><option value="fade">Плавное затемнение</option></select>
+            </fieldset>
+            <p class="micro" id="video-filter-note" hidden>Цветокоррекция не поддерживается этим браузером.</p>
+          </div>
+        </section>
+      </div>
+      <section class="panel timeline-panel" aria-labelledby="timeline-title">
+        <div class="panel-head"><h2 id="timeline-title">Монтажная шкала</h2><span id="timeline-duration" class="dimensions">0 сек.</span></div>
+        <div class="panel-body timeline-body"><div class="timeline-ruler"><span>0:00</span><span id="timeline-ruler-end">0:00</span></div><div class="track" id="timeline-track" role="group" aria-label="Последовательность клипов"><span class="track-empty">Видеодорожка</span></div><div id="title-track" class="title-track" role="group" aria-label="Дорожка титров" hidden></div><div class="audio-track" id="audio-track" hidden>Дополнительная аудиодорожка</div><p class="micro">Выберите клип на шкале, меняйте его порядок кнопками и уточняйте начало и конец в инспекторе.</p></div>
+      </section>
+      <section class="panel video-export" aria-labelledby="video-export-title"><div class="panel-head"><h2 id="video-export-title">Экспорт видео</h2></div>
+        <div class="panel-body video-export-grid">
+          <label for="video-format">Формат кадра<select id="video-format"><option value="reels">Instagram Reels · 1080 × 1920</option><option value="wb">Wildberries · 900 × 1200</option><option value="wbwide">Wildberries · 1200 × 900</option><option value="site">PRODUCT · 1080 × 1080</option><option value="wide">PRODUCT · 1920 × 1080</option></select></label>
+          <label for="video-quality">Качество<select id="video-quality"><option value="standard">Стандарт</option><option value="high">Высокое</option></select></label>
+          <label for="video-container">Файл<select id="video-container"><option value="auto">Совместимый формат браузера</option></select></label>
+          <div class="video-export-actions"><button type="button" class="button primary" id="export-video" disabled>Создать видео</button><button type="button" class="button secondary" id="cancel-export" hidden>Отмена</button></div>
+          <p class="export-status" id="video-status" role="status">Добавьте клипы. Экспорт происходит в браузере в реальном времени, до 120 секунд итогового ролика. MP4 не гарантирует кодек H.264/AAC — проверяйте требования платформы.</p>
+          <progress id="video-progress" max="1" value="0" hidden></progress><a class="button secondary video-output" id="video-download" hidden download>Скачать готовое видео</a>
+        </div>
+      </section>
+      <div class="video-native" aria-hidden="true"><video id="source-video" playsinline preload="metadata"></video><audio id="source-audio" preload="metadata"></audio></div>
+    </section>
+    <footer class="footer"><span><svg class="icon"><use href="#lock"/></svg> Фото и видео обрабатываются на вашем устройстве</span><span>PRODUCT <span class="foot-divider">/</span> STUDIO / COMMUNITY</span></footer>
+  </main>
+</body>
+</html>
